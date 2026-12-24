@@ -54,7 +54,14 @@ const Dashboard: React.FC = () => {
 
       const repository = response.data;
 
-      setRepositories([...repositories, repository]);
+      const alreadyAdded = repositories.some(
+        (repo) => repo.full_name === repository.full_name,
+      );
+
+      if (!alreadyAdded) {
+        setRepositories([...repositories, repository]);
+      }
+
       setNewRepo("");
       setInputError("");
     } catch {
