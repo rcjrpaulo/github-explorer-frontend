@@ -101,7 +101,10 @@ describe("Dashboard", () => {
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveTextContent("facebook/react");
     expect(links[1]).toHaveAttribute("href", "/repository/vitejs/vite");
-    expect(storedNames()).toEqual(["facebook/react", "vitejs/vite"]);
+    // A lista é gravada num efeito, que pode rodar depois de o item aparecer na tela.
+    await vi.waitFor(() =>
+      expect(storedNames()).toEqual(["facebook/react", "vitejs/vite"]),
+    );
     expect(
       screen.getByPlaceholderText("Digite o nome do repositório"),
     ).toHaveValue("");
