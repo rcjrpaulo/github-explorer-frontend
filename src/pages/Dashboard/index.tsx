@@ -1,5 +1,5 @@
 import React, { useState, useEffect, FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import { FiChevronRight } from "react-icons/fi";
 import api from "../../services/api";
@@ -22,7 +22,7 @@ const Dashboard: React.FC = () => {
   const [inputError, setInputError] = useState("");
   const [repositories, setRepositories] = useState<Repository[]>(() => {
     const storagedRepositories = localStorage.getItem(
-      "@GithubExplorer:repositories"
+      "@GithubExplorer:repositories",
     );
 
     if (storagedRepositories) {
@@ -35,12 +35,12 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     localStorage.setItem(
       "@GithubExplorer:repositories",
-      JSON.stringify(repositories)
+      JSON.stringify(repositories),
     );
   }, [repositories]);
 
   async function handleAddRepository(
-    event: FormEvent<HTMLFormElement>
+    event: FormEvent<HTMLFormElement>,
   ): Promise<void> {
     event.preventDefault();
 
@@ -57,7 +57,7 @@ const Dashboard: React.FC = () => {
       setRepositories([...repositories, repository]);
       setNewRepo("");
       setInputError("");
-    } catch (err) {
+    } catch {
       setInputError("erro na busca por esse repositório");
     }
   }
@@ -80,7 +80,10 @@ const Dashboard: React.FC = () => {
 
       <Repositories>
         {repositories.map((repository) => (
-          <Link key={repository.full_name} to={`/repository/${repository.full_name}`}>
+          <Link
+            key={repository.full_name}
+            to={`/repository/${repository.full_name}`}
+          >
             <img
               src={repository.owner.avatar_url}
               alt={repository.owner.login}

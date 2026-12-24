@@ -1,5 +1,3 @@
-module.export = {
-  singleQuote: true,
-  trailingComma: 'all',
-  allowParens: 'avoid',
+export default {
+  trailingComma: "all",
 };

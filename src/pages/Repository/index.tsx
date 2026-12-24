@@ -1,15 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { useRouteMatch, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import api from "../../services/api";
 
 import logoImg from "../../assets/logo.svg";
 
 import { Header, RepositoryInfo, Issues } from "./styles";
-
-interface RepositoryParams {
-  repository: string;
-}
 
 interface Repository {
   full_name: string;
@@ -38,17 +34,17 @@ const Repository: React.FC = () => {
   const [repository, setRepository] = useState<Repository | null>(null);
   const [issues, setIssues] = useState<Issue[]>([]);
 
-  const { params } = useRouteMatch<RepositoryParams>();
+  const { "*": repositoryName } = useParams();
 
   useEffect(() => {
-    api.get(`repos/${params.repository}`).then((response) => {
+    api.get(`repos/${repositoryName}`).then((response) => {
       setRepository(response.data);
     });
 
-    api.get(`repos/${params.repository}/issues`).then((response) => {
+    api.get(`repos/${repositoryName}/issues`).then((response) => {
       setIssues(response.data);
     });
-  }, [params.repository]);
+  }, [repositoryName]);
 
   return (
     <>
